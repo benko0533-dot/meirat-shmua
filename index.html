@@ -11,10 +11,24 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>מאירת שמועה</title>
-<style>html,body{margin:0;height:100%;background:#eef1f4}iframe{border:0;width:100%;height:100%;display:block}</style>
+<style>html,body{margin:0;height:100%;background:#eef1f4}iframe{border:0;width:100%;height:100%;display:block}
+#ins{position:fixed;inset-inline-end:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:4px;background:#1f3a5f;color:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,37,58,.35);font:700 17px/1.4 Assistant,"Segoe UI",Arial,sans-serif;max-width:calc(100vw - 28px)}#ins[hidden]{display:none}
+#ins button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;padding:0 16px}#ins .x{padding:0 14px;font-size:20px;opacity:.8}#ins p{margin:0;padding:12px 16px;font-weight:600}
+@media(max-width:999px){#ins{bottom:calc(84px + env(safe-area-inset-bottom))}}</style>
 </head>
 <body>
 <!-- מעטפת להתקנה: המסך והנתונים נשארים באתר של Apps Script, וכל עדכון שם מופיע כאן מיד -->
 <iframe src="https://script.google.com/macros/s/AKfycbxN2hlo55gin4cIGSgPc8-eWEPGGP7AHar35CIG5oE5b5kLE9Wx8pPtL4fQPQLMRtf2uQ/exec" title="מאירת שמועה" allow="clipboard-write"></iframe>
+<div id="ins" hidden><button type="button" id="go">⬇ להתקין במחשב</button><button type="button" class="x" id="no" aria-label="סגירה">✕</button></div>
+<script>
+(function(){var b=document.getElementById('ins'),go=document.getElementById('go'),ev=null,K='ms-noins';
+function g(){try{return localStorage.getItem(K)}catch(e){return null}}function hide(r){b.hidden=true;if(r)try{localStorage.setItem(K,'1')}catch(e){}}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||g())return;
+if(/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent))go.textContent='⬇ להתקין בטלפון';
+b.hidden=false;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e});addEventListener('appinstalled',function(){hide(1)});
+document.getElementById('no').onclick=function(){hide(1)};
+go.onclick=function(){if(ev){ev.prompt();ev.userChoice.then(function(c){if(c.outcome==='accepted')hide(1)});ev=null;return}
+setTimeout(function(){if(ev)return go.onclick();var p=document.createElement('p');p.textContent=/iPhone|iPad/.test(navigator.userAgent)?'כפתור השיתוף, ואז "הוספה למסך הבית"':'בתפריט ⋮ של כרום: "העברה, שמירה ושיתוף", ואז "התקנת הדף כאפליקציה"';go.replaceWith(p)},1200)}})();
+</script>
 </body>
 </html>
